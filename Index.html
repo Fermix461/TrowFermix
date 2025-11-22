@@ -1,0 +1,2380 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Descubre Fermix, la bebida probiótica carbonatada con Saccharomyces boulardii. Sabor real, salud digestiva y bajo índice glucémico. Hecho en Celaya, Guanajuato.">
+    <meta name="keywords" content="fermix, bebida probiótica, saccharomyces boulardii, salud digestiva, celaya, guanajuato, bebida funcional, bajo en azúcar, diabetes">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="Fermix | Bebida Probiótica Carbonatada">
+    <meta property="og:description" content="Probióticos reales. Sabor auténtico. Ciencia mexicana.">
+    <meta property="og:image" content="https://res.cloudinary.com/dmpduxm1i/image/upload/v1763785704/5EE53797-1DCB-4FEB-BFF9-588EE55D4957_smxfgy.png">
+    <meta property="og:type" content="website">
+    
+    <title>Fermix | Bebida Probiótica Carbonatada | Celaya, Guanajuato</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Pacifico&display=swap" rel="stylesheet">
+    
+    <!-- AOS Animation Library -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    
+    <!-- Font Awesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* ==================== VARIABLES CSS ==================== */
+        :root {
+            --color-teal: #2E8B98;
+            --color-verde-hoja: #4CAF50;
+            --color-amarillo: #FDCB6E;
+            --color-naranja: #FF9F43;
+            --color-rojo: #FF7675;
+            --color-blanco: #FFFFFF;
+            --color-gris-claro: #F8F9FA;
+            --color-gris: #6C757D;
+            --color-negro: #212529;
+            
+            --font-principal: 'Poppins', sans-serif;
+            --font-manuscrita: 'Pacifico', cursive;
+            
+            --transition-rapida: 0.3s ease;
+            --transition-lenta: 0.6s ease;
+            
+            --sombra-suave: 0 4px 6px rgba(0,0,0,0.1);
+            --sombra-media: 0 8px 16px rgba(0,0,0,0.15);
+            --sombra-fuerte: 0 12px 24px rgba(0,0,0,0.2);
+        }
+        
+        /* ==================== RESET Y BASE ==================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: var(--font-principal);
+            color: var(--color-negro);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        button {
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        
+        /* ==================== HEADER STICKY ==================== */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: all var(--transition-rapida);
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            padding: 1rem 5%;
+        }
+        
+        header.scrolled {
+            background: var(--color-blanco);
+            box-shadow: var(--sombra-media);
+        }
+        
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo img {
+            height: 60px;
+            transition: transform var(--transition-rapida);
+        }
+        
+        .logo img:hover {
+            transform: scale(1.05);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        
+        nav a {
+            position: relative;
+            font-weight: 500;
+            transition: color var(--transition-rapida);
+        }
+        
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--color-teal);
+            transition: all var(--transition-rapida);
+            transform: translateX(-50%);
+        }
+        
+        nav a:hover {
+            color: var(--color-teal);
+        }
+        
+        nav a:hover::after {
+            width: 100%;
+        }
+        
+        .header-icons {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+        
+        .icon-btn {
+            position: relative;
+            background: none;
+            font-size: 1.5rem;
+            color: var(--color-teal);
+            transition: transform var(--transition-rapida);
+        }
+        
+        .icon-btn:hover {
+            transform: scale(1.1);
+        }
+        
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--color-rojo);
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+        
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            background: none;
+            color: var(--color-teal);
+        }
+        
+        /* ==================== HERO SECTION ==================== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding: 6rem 5% 2rem;
+            background: linear-gradient(135deg, var(--color-teal) 0%, var(--color-verde-hoja) 100%);
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://source.unsplash.com/1600x900/?healthy-drink,fresh-fruits') center/cover;
+            opacity: 0.15;
+            z-index: 0;
+        }
+        
+        .hero-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero-text h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .hero-text p {
+            font-size: 1.3rem;
+            color: rgba(255,255,255,0.9);
+            margin-bottom: 2rem;
+        }
+        
+        .cta-btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: white;
+            color: var(--color-teal);
+            font-weight: 600;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            box-shadow: var(--sombra-fuerte);
+            transition: all var(--transition-rapida);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 16px 32px rgba(0,0,0,0.25);
+        }
+        
+        .hero-images {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1rem;
+            position: relative;
+        }
+        
+        .hero-bottle {
+            max-width: 200px;
+            animation: float 3s ease-in-out infinite;
+            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.3));
+        }
+        
+        .hero-bottle:nth-child(1) {
+            animation-delay: 0s;
+        }
+        
+        .hero-bottle:nth-child(2) {
+            animation-delay: 0.5s;
+            transform: scale(1.15);
+        }
+        
+        .hero-bottle:nth-child(3) {
+            animation-delay: 1s;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        /* Burbujas decorativas */
+        .bubble {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.3);
+            animation: rise 8s infinite;
+        }
+        
+        .bubble:nth-child(1) { width: 40px; height: 40px; left: 10%; animation-delay: 0s; }
+        .bubble:nth-child(2) { width: 60px; height: 60px; left: 30%; animation-delay: 2s; }
+        .bubble:nth-child(3) { width: 30px; height: 30px; left: 50%; animation-delay: 4s; }
+        .bubble:nth-child(4) { width: 50px; height: 50px; left: 70%; animation-delay: 1s; }
+        .bubble:nth-child(5) { width: 35px; height: 35px; left: 90%; animation-delay: 3s; }
+        
+        @keyframes rise {
+            0% {
+                bottom: -100px;
+                opacity: 0.6;
+            }
+            100% {
+                bottom: 110%;
+                opacity: 0;
+            }
+        }
+        
+        /* ==================== SECCIÓN POR QUÉ FERMIX ==================== */
+        .why-fermix {
+            padding: 5rem 5%;
+            background: var(--color-blanco);
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--color-teal);
+            margin-bottom: 3rem;
+            font-weight: 700;
+        }
+        
+        .features-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+        }
+        
+        .feature-card {
+            text-align: center;
+            padding: 2rem;
+            border-radius: 20px;
+            background: white;
+            box-shadow: 8px 8px 16px rgba(46, 139, 152, 0.1),
+                        -8px -8px 16px rgba(255, 255, 255, 0.9);
+            transition: all var(--transition-rapida);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--sombra-fuerte);
+        }
+        
+        .feature-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+        
+        .feature-card:nth-child(1) .feature-icon { color: var(--color-teal); }
+        .feature-card:nth-child(2) .feature-icon { color: var(--color-naranja); }
+        .feature-card:nth-child(3) .feature-icon { color: var(--color-verde-hoja); }
+        
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--color-teal);
+        }
+        
+        .feature-card p {
+            color: var(--color-gris);
+        }
+        
+        /* ==================== SECCIÓN PRODUCTOS ==================== */
+        .productos {
+            padding: 5rem 5%;
+            background: linear-gradient(180deg, var(--color-gris-claro) 0%, white 100%);
+        }
+        
+        .productos-grid {
+            max-width: 1400px;
+            margin: 2rem auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+        }
+        
+        .producto-card {
+            position: relative;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: var(--sombra-media);
+            transition: all var(--transition-rapida);
+            background: white;
+        }
+        
+        .producto-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--sombra-fuerte);
+        }
+        
+        .producto-header {
+            height: 350px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .producto-card[data-sabor="fresa"] .producto-header {
+            background: linear-gradient(180deg, var(--color-rojo) 0%, white 60%);
+        }
+        
+        .producto-card[data-sabor="guayaba"] .producto-header {
+            background: linear-gradient(180deg, var(--color-amarillo) 0%, white 60%);
+        }
+        
+        .producto-card[data-sabor="mango"] .producto-header {
+            background: linear-gradient(180deg, var(--color-naranja) 0%, white 60%);
+        }
+        
+        .producto-imagen {
+            max-height: 320px;
+            transition: transform var(--transition-lenta);
+        }
+        
+        .producto-card:hover .producto-imagen {
+            transform: scale(1.1);
+        }
+        
+        .producto-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            color: white;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        
+        .producto-card[data-sabor="fresa"] .producto-badge {
+            background: rgba(255, 118, 117, 0.9);
+        }
+        
+        .producto-card[data-sabor="guayaba"] .producto-badge {
+            background: rgba(253, 203, 110, 0.9);
+        }
+        
+        .producto-card[data-sabor="mango"] .producto-badge {
+            background: rgba(255, 159, 67, 0.9);
+        }
+        
+        .producto-body {
+            padding: 2rem;
+        }
+        
+        .producto-nombre {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--color-teal);
+            margin-bottom: 0.5rem;
+        }
+        
+        .producto-descripcion {
+            color: var(--color-gris);
+            margin-bottom: 1rem;
+        }
+        
+        .producto-precio {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--color-teal);
+            margin: 1rem 0;
+        }
+        
+        .producto-badges {
+            display: flex;
+            gap: 0.5rem;
+            margin: 1rem 0;
+            flex-wrap: wrap;
+        }
+        
+        .mini-badge {
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.75rem;
+            background: var(--color-gris-claro);
+            color: var(--color-gris);
+        }
+        
+        .cantidad-selector {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+        
+        .cantidad-btn {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: var(--color-gris-claro);
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--color-teal);
+            transition: all var(--transition-rapida);
+        }
+        
+        .cantidad-btn:hover {
+            background: var(--color-teal);
+            color: white;
+        }
+        
+        .cantidad-input {
+            width: 60px;
+            text-align: center;
+            border: 2px solid var(--color-gris-claro);
+            border-radius: 10px;
+            padding: 0.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+        
+        .btn-carrito {
+            width: 100%;
+            padding: 1rem;
+            border-radius: 15px;
+            color: white;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all var(--transition-rapida);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .producto-card[data-sabor="fresa"] .btn-carrito {
+            background: var(--color-rojo);
+        }
+        
+        .producto-card[data-sabor="guayaba"] .btn-carrito {
+            background: var(--color-amarillo);
+            color: var(--color-negro);
+        }
+        
+        .producto-card[data-sabor="mango"] .btn-carrito {
+            background: var(--color-naranja);
+        }
+        
+        .btn-carrito:hover {
+            transform: scale(1.05);
+        }
+        
+        .info-nutricional {
+            margin: 1rem 0;
+            border-top: 1px solid var(--color-gris-claro);
+            padding-top: 1rem;
+        }
+        
+        .info-toggle {
+            background: none;
+            color: var(--color-teal);
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            width: 100%;
+            justify-content: center;
+        }
+        
+        .info-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height var(--transition-rapida);
+        }
+        
+        .info-content.active {
+            max-height: 200px;
+        }
+        
+        .info-content ul {
+            list-style: none;
+            padding: 1rem 0;
+        }
+        
+        .info-content li {
+            padding: 0.3rem 0;
+            color: var(--color-gris);
+            font-size: 0.9rem;
+        }
+        
+        /* ==================== SECCIÓN CIENCIA ==================== */
+        .ciencia {
+            padding: 5rem 5%;
+            background: white;
+        }
+        
+        .ciencia-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            margin-bottom: 4rem;
+        }
+        
+        .ciencia-imagen {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--sombra-media);
+        }
+        
+        .ciencia-imagen img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+        }
+        
+        .ciencia-texto h3 {
+            font-size: 2rem;
+            color: var(--color-teal);
+            margin-bottom: 1rem;
+        }
+        
+        .ciencia-texto p {
+            color: var(--color-gris);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+        
+        .ciencia-lista {
+            list-style: none;
+            margin: 1.5rem 0;
+        }
+        
+        .ciencia-lista li {
+            padding: 0.5rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        
+        .ciencia-lista li::before {
+            content: '✓';
+            color: var(--color-verde-hoja);
+            font-weight: bold;
+            font-size: 1.3rem;
+        }
+        
+        .proceso-grid {
+            max-width: 1200px;
+            margin: 3rem auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+        
+        .proceso-paso {
+            text-align: center;
+            padding: 2rem 1rem;
+            border-radius: 15px;
+            background: var(--color-gris-claro);
+            transition: all var(--transition-rapida);
+        }
+        
+        .proceso-paso:hover {
+            background: var(--color-teal);
+            color: white;
+            transform: translateY(-5px);
+        }
+        
+        .proceso-icono {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--color-teal);
+        }
+        
+        .proceso-paso:hover .proceso-icono {
+            color: white;
+        }
+        
+        .proceso-paso h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .proceso-paso p {
+            font-size: 0.9rem;
+            color: var(--color-gris);
+        }
+        
+        .proceso-paso:hover p {
+            color: rgba(255,255,255,0.9);
+        }
+        
+        /* ==================== SECCIÓN MOMENTOS ==================== */
+        .momentos {
+            padding: 5rem 5%;
+            background: linear-gradient(180deg, white 0%, rgba(46, 139, 152, 0.1) 100%);
+        }
+        
+        .momentos-grid {
+            max-width: 1000px;
+            margin: 2rem auto;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+        
+        .momento-card {
+            padding: 2rem;
+            border-radius: 20px;
+            background: white;
+            box-shadow: var(--sombra-suave);
+            text-align: center;
+            transition: all var(--transition-rapida);
+        }
+        
+        .momento-card:hover {
+            transform: scale(1.05);
+            box-shadow: var(--sombra-media);
+        }
+        
+        .momento-icono {
+            font-size: 3rem;
+            color: var(--color-teal);
+            margin-bottom: 1rem;
+        }
+        
+        .momento-card h4 {
+            font-size: 1.3rem;
+            color: var(--color-teal);
+            margin-bottom: 0.5rem;
+        }
+        
+        .momento-card p {
+            color: var(--color-gris);
+        }
+        
+        /* ==================== SECCIÓN TESTIMONIOS ==================== */
+        .testimonios {
+            padding: 5rem 5%;
+            background: white;
+        }
+        
+        .testimonios-carrusel {
+            max-width: 900px;
+            margin: 2rem auto;
+            position: relative;
+        }
+        
+        .testimonio {
+            display: none;
+            text-align: center;
+            padding: 3rem;
+            background: var(--color-gris-claro);
+            border-radius: 20px;
+        }
+        
+        .testimonio.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .testimonio-foto {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            margin: 0 auto 1.5rem;
+            object-fit: cover;
+            border: 4px solid var(--color-teal);
+        }
+        
+        .testimonio-texto {
+            font-size: 1.2rem;
+            font-style: italic;
+            color: var(--color-gris);
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+        
+        .testimonio-autor {
+            font-weight: 600;
+            color: var(--color-teal);
+            margin-bottom: 0.3rem;
+        }
+        
+        .testimonio-cargo {
+            color: var(--color-gris);
+            font-size: 0.9rem;
+        }
+        
+        .testimonio-estrellas {
+            color: var(--color-amarillo);
+            font-size: 1.2rem;
+            margin-top: 1rem;
+        }
+        
+        .carrusel-controles {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        .carrusel-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--color-teal);
+            color: white;
+            font-size: 1.5rem;
+            transition: all var(--transition-rapida);
+        }
+        
+        .carrusel-btn:hover {
+            background: var(--color-verde-hoja);
+            transform: scale(1.1);
+        }
+        
+        .carrusel-indicadores {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+        
+        .indicador {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--color-gris-claro);
+            cursor: pointer;
+            transition: all var(--transition-rapida);
+        }
+        
+        .indicador.active {
+            background: var(--color-teal);
+            width: 30px;
+            border-radius: 6px;
+        }
+        
+        /* ==================== SECCIÓN DÓNDE COMPRAR ==================== */
+        .donde-comprar {
+            padding: 5rem 5%;
+            background: var(--color-gris-claro);
+        }
+        
+        .comprar-container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 3rem;
+        }
+        
+        .mapa-container {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--sombra-media);
+            height: 400px;
+            background: url('https://source.unsplash.com/800x600/?map,celaya') center/cover;
+        }
+        
+        .puntos-venta {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: var(--sombra-suave);
+        }
+        
+        .puntos-venta h3 {
+            color: var(--color-teal);
+            margin-bottom: 1.5rem;
+        }
+        
+        .punto-item {
+            padding: 1rem;
+            border-bottom: 1px solid var(--color-gris-claro);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .punto-item:last-child {
+            border-bottom: none;
+        }
+        
+        .punto-icono {
+            color: var(--color-teal);
+            font-size: 1.5rem;
+        }
+        
+        .punto-info h4 {
+            color: var(--color-negro);
+            margin-bottom: 0.3rem;
+        }
+        
+        .punto-info p {
+            color: var(--color-gris);
+            font-size: 0.9rem;
+        }
+        
+        .distribuidor-cta {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: var(--color-teal);
+            color: white;
+            text-align: center;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all var(--transition-rapida);
+        }
+        
+        .distribuidor-cta:hover {
+            background: var(--color-verde-hoja);
+            transform: scale(1.02);
+        }
+        
+        /* ==================== SECCIÓN NEWSLETTER ==================== */
+        .newsletter {
+            padding: 5rem 5%;
+            background: linear-gradient(135deg, rgba(46, 139, 152, 0.9), rgba(76, 175, 80, 0.9)),
+                        url('https://source.unsplash.com/1600x600/?fresh-fruits,strawberry') center/cover;
+            text-align: center;
+            color: white;
+        }
+        
+        .newsletter h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: white;
+        }
+        
+        .newsletter p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+        
+        .newsletter-form {
+            max-width: 600px;
+            margin: 0 auto;
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .newsletter-input {
+            flex: 1;
+            padding: 1rem 1.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+        }
+        
+        .newsletter-btn {
+            padding: 1rem 2.5rem;
+            background: white;
+            color: var(--color-teal);
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all var(--transition-rapida);
+        }
+        
+        .newsletter-btn:hover {
+            background: var(--color-amarillo);
+            transform: scale(1.05);
+        }
+        
+        /* ==================== FOOTER ==================== */
+        footer {
+            background: #1a5f6b;
+            color: white;
+            padding: 4rem 5% 2rem;
+        }
+        
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+        
+        .footer-col h3 {
+            margin-bottom: 1.5rem;
+            font-size: 1.3rem;
+        }
+        
+        .footer-col p {
+            line-height: 1.8;
+            opacity: 0.9;
+            font-size: 0.95rem;
+        }
+        
+        .footer-col ul {
+            list-style: none;
+        }
+        
+        .footer-col li {
+            padding: 0.5rem 0;
+        }
+        
+        .footer-col a {
+            opacity: 0.8;
+            transition: all var(--transition-rapida);
+        }
+        
+        .footer-col a:hover {
+            opacity: 1;
+            padding-left: 5px;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: all var(--transition-rapida);
+        }
+        
+        .social-icon:hover {
+            background: var(--color-verde-hoja);
+            transform: scale(1.1);
+        }
+        
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 2rem;
+            text-align: center;
+        }
+        
+        .footer-bottom p {
+            opacity: 0.8;
+            margin: 0.5rem 0;
+            font-size: 0.9rem;
+        }
+        
+        /* ==================== MODAL BÚSQUEDA ==================== */
+        .search-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .search-modal.active {
+            display: flex;
+            animation: fadeIn 0.3s;
+        }
+        
+        .search-content {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 700px;
+            position: relative;
+        }
+        
+        .search-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            font-size: 2rem;
+            background: none;
+            color: var(--color-gris);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            transition: all var(--transition-rapida);
+        }
+        
+        .search-close:hover {
+            background: var(--color-rojo);
+            color: white;
+        }
+        
+        .search-input-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 1.5rem;
+            border: 2px solid var(--color-teal);
+            border-radius: 50px;
+            margin-bottom: 2rem;
+        }
+        
+        .search-input-container i {
+            font-size: 1.5rem;
+            color: var(--color-teal);
+        }
+        
+        .search-input {
+            flex: 1;
+            border: none;
+            outline: none;
+            font-size: 1.2rem;
+        }
+        
+        .search-results {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+        
+        .search-result-card {
+            padding: 1rem;
+            border-radius: 15px;
+            background: var(--color-gris-claro);
+            text-align: center;
+            cursor: pointer;
+            transition: all var(--transition-rapida);
+        }
+        
+        .search-result-card:hover {
+            background: var(--color-teal);
+            color: white;
+            transform: scale(1.05);
+        }
+        
+        .search-result-img {
+            max-height: 100px;
+            margin: 0 auto 0.5rem;
+        }
+        
+        .search-message {
+            text-align: center;
+            padding: 2rem;
+            color: var(--color-gris);
+        }
+        
+        /* ==================== PANEL CARRITO ==================== */
+        .cart-panel {
+            position: fixed;
+            top: 0;
+            right: -450px;
+            width: 450px;
+            height: 100%;
+            background: white;
+            box-shadow: -5px 0 20px rgba(0,0,0,0.2);
+            z-index: 2500;
+            transition: right var(--transition-lenta);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .cart-panel.active {
+            right: 0;
+        }
+        
+        .cart-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 2400;
+        }
+        
+        .cart-overlay.active {
+            display: block;
+        }
+        
+        .cart-header {
+            padding: 2rem;
+            border-bottom: 1px solid var(--color-gris-claro);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .cart-header h2 {
+            color: var(--color-teal);
+        }
+        
+        .cart-close {
+            font-size: 1.5rem;
+            background: none;
+            color: var(--color-gris);
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            transition: all var(--transition-rapida);
+        }
+        
+        .cart-close:hover {
+            background: var(--color-rojo);
+            color: white;
+        }
+        
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1.5rem;
+        }
+        
+        .cart-item {
+            display: flex;
+            gap: 1rem;
+            padding: 1rem;
+            border-bottom: 1px solid var(--color-gris-claro);
+        }
+        
+        .cart-item-img {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+        }
+        
+        .cart-item-info {
+            flex: 1;
+        }
+        
+        .cart-item-nombre {
+            font-weight: 600;
+            color: var(--color-teal);
+            margin-bottom: 0.5rem;
+        }
+        
+        .cart-item-precio {
+            color: var(--color-gris);
+            font-size: 0.9rem;
+        }
+        
+        .cart-item-cantidad {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+        
+        .cart-item-cantidad button {
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            background: var(--color-gris-claro);
+            color: var(--color-teal);
+            font-size: 0.9rem;
+        }
+        
+        .cart-item-cantidad span {
+            min-width: 30px;
+            text-align: center;
+            font-weight: 600;
+        }
+        
+        .cart-item-eliminar {
+            background: none;
+            color: var(--color-rojo);
+            font-size: 1.2rem;
+            padding: 0.5rem;
+        }
+        
+        .cart-empty {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: var(--color-gris);
+        }
+        
+        .cart-empty i {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            opacity: 0.3;
+        }
+        
+        .cart-footer {
+            border-top: 2px solid var(--color-gris-claro);
+            padding: 1.5rem;
+        }
+        
+        .cart-subtotal {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--color-gris-claro);
+        }
+        
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-teal);
+            margin-bottom: 1.5rem;
+        }
+        
+        .cart-checkout-btn {
+            width: 100%;
+            padding: 1rem;
+            background: var(--color-teal);
+            color: white;
+            border-radius: 15px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all var(--transition-rapida);
+        }
+        
+        .cart-checkout-btn:hover {
+            background: var(--color-verde-hoja);
+            transform: scale(1.02);
+        }
+        
+        /* ==================== NOTIFICACIÓN TOAST ==================== */
+        .toast {
+            position: fixed;
+            top: 100px;
+            right: -400px;
+            background: white;
+            padding: 1rem 1.5rem;
+            border-radius: 15px;
+            box-shadow: var(--sombra-fuerte);
+            z-index: 3000;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: right var(--transition-rapida);
+        }
+        
+        .toast.active {
+            right: 20px;
+        }
+        
+        .toast-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--color-verde-hoja);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+        
+        .toast-message {
+            font-weight: 500;
+            color: var(--color-negro);
+        }
+        
+        /* ==================== RESPONSIVE ==================== */
+        @media (max-width: 1024px) {
+            .hero-container,
+            .ciencia-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-images {
+                order: -1;
+            }
+            
+            .productos-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .proceso-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .footer-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .comprar-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            nav {
+                display: none;
+            }
+            
+            .menu-toggle {
+                display: block;
+            }
+            
+            .hero-text h1 {
+                font-size: 2rem;
+            }
+            
+            .hero-text p {
+                font-size: 1rem;
+            }
+            
+            .productos-grid,
+            .search-results {
+                grid-template-columns: 1fr;
+            }
+            
+            .momentos-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .proceso-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+            }
+            
+            .cart-panel {
+                width: 100%;
+                right: -100%;
+            }
+            
+            .search-results {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* ==================== ANIMACIONES ADICIONALES ==================== */
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.6);
+            transform: scale(0);
+            animation: ripple-effect 0.6s ease-out;
+        }
+        
+        @keyframes ripple-effect {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- ==================== HEADER ==================== -->
+    <header id="header">
+        <div class="header-container">
+            <a href="#inicio" class="logo">
+                <img src="https://res.cloudinary.com/dmpduxm1i/image/upload/v1763785704/5EE53797-1DCB-4FEB-BFF9-588EE55D4957_smxfgy.png" alt="Fermix - Bebida Probiótica Carbonatada">
+            </a>
+            
+            <nav>
+                <ul>
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#beneficios">Beneficios</a></li>
+                    <li><a href="#sabores">Sabores</a></li>
+                    <li><a href="#ciencia">Ciencia</a></li>
+                    <li><a href="#comprar">Comprar</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </nav>
+            
+            <div class="header-icons">
+                <button class="icon-btn" id="search-btn" aria-label="Buscar">
+                    <i class="fas fa-search"></i>
+                </button>
+                <button class="icon-btn" id="cart-btn" aria-label="Carrito">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-badge" id="cart-count">0</span>
+                </button>
+                <button class="menu-toggle" aria-label="Menú">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+    
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="hero" id="inicio">
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        
+        <div class="hero-container">
+            <div class="hero-text" data-aos="fade-right">
+                <h1>Tu dosis diaria de vida.<br>Refresca tu intestino.</h1>
+                <p>Probióticos reales. Sabor auténtico. Ciencia mexicana.</p>
+                <a href="#sabores" class="cta-btn">Descubre tu Sabor Ideal</a>
+            </div>
+            
+            <div class="hero-images" data-aos="fade-left">
+                <img src="https://res.cloudinary.com/dmpduxm1i/image/upload/v1763785703/IMG_3754_hyryxb.png" alt="Fermix Sabor Fresa" class="hero-bottle">
+                <img src="https://res.cloudinary.com/dmpduxm1i/image/upload/v1763785703/IMG_3747_xs4uui.jpg" alt="Fermix Sabor Guayaba" class="hero-bottle">
+                <img src="https://res.cloudinary.com/dmpduxm1i/image/upload/v1763785703/IMG_3749_kml1zs.jpg" alt="Fermix Sabor Mango" class="hero-bottle">
+            </div>
+        </div>
+    </section>
+    
+    <!-- ==================== SECCIÓN POR QUÉ FERMIX ==================== -->
+    <section class="why-fermix" id="beneficios">
+        <h2 class="section-title" data-aos="fade-up">¿Por qué elegir Fermix?</h2>
+        
+        <div class="features-grid">
+            <div class="feature-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="feature-icon">
+                    <i class="fas fa-bacterium"></i>
+                </div>
+                <h3>Probiótico Real</h3>
+                <p>Saccharomyces boulardii: levadura probiótica con respaldo científico que resiste el ácido gástrico y llega viva a tu intestino.</p>
+            </div>
+            
+            <div class="feature-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="feature-icon">
+                    <i class="fas fa-heartbeat"></i>
+                </div>
+                <h3>Bajo en Azúcar</h3>
+                <p>Apto para personas con diabetes o restricción de azúcar. Endulzado con edulcorantes de bajo índice glucémico sin sacrificar sabor.</p>
+            </div>
+            
+            <div class="feature-card" data-aos="fade-up" data-aos-delay="300">
+                <div class="feature-icon">
+                    <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <h3>Hecho en Celaya</h3>
+                <p>Frutas locales de alta calidad del Bajío. Producción responsable, sostenible y con orgullo guanajuatense.</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ==================== SECCIÓN PRODUCTOS ==================== -->
+    <section class="productos" id="sabores">
+        <h2 class="section-title" data-aos="fade-up">Nuestros Sabores</h2>
+        <p style="text-align: center; color: var(--color-gris); margin-bottom: 2rem;" data-aos="fade-up" data-aos-delay="100">Elige tu favorito y añádelo al carrito</p>
+        
+        <div class="productos-grid">
+            <!-- PRODUCTO FRESA -->
+            <div class="producto-card" data-sabor="fresa" data-aos="zoom-in" data-aos-delay="100">
+                <div class="producto-header">
+                    <span class="producto-badge">Fresa</span>
+                    <img src="https://res.cloudinary.com/dmpduxm1i/image/upload/v1763785703/IMG_3754_hyryxb.png" alt="Fermix Sabor Fresa - Botella 500ml" class="producto-imagen">
+                </div>
+                <div class="producto-body">
+                    <h3 class="producto-nombre">Fermix Fresa</h3>
+                    <p class="producto-descripcion">Frescura intensa de fresas selectas. Dulce natural y ligero con el toque perfecto de probióticos.</p>
+                    
+                    <div class="producto-badges">
+                        <span class="mini-badge">🦠 Probiótico</span>
+                        <span class="mini-badge">🍓 Sin Azúcar Añadida</span>
+                        <span class="mini-badge">⚡ Bajo en Calorías</span>
+                    </div>
+                    
+                    <div class="info-nutricional">
+                        <button class="info-toggle" onclick="toggleInfo(this)">
+                            Ver información nutricional <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="info-content">
+                            <ul>
+                                <li>📊 Calorías: 35 kcal por porción</li>
+                                <li>🍬 Azúcares: 6g</li>
+                                <li>🦠 Probióticos: 1x10⁹ UFC</li>
+                                <li>✅ Sin conservadores artificiales</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <p class="producto-precio">$60.00 MXN</p>
+                    
+                    <div class="cantidad-selector">
+                        <button class="cantidad-btn" onclick="cambiarCantidad(this, -1)">-</button>
+                        <input type="number" class="cantidad-input" value="1" min="1" readonly>
+                        <button class="cantidad-btn" onclick="cambiarCantidad(this, 1)">+</button>
+                    </div>
+                    
+                    <button class="btn-carrito" onclick="agregarAlCarrito('fresa', 'Fermix Fresa', 60, 'https://res.cloudinary.com/dmpduxm1i/image/upload/v1763785703/IMG_3754_hyryxb.png')">
+                        <i class="fas fa-shopping-cart"></i> Añadir al Carrito
+                    </button>
+                </div>
+            </div>
+            
+            <!-- PRODUCTO GUAYABA -->
+            <div class="producto-card" data-sabor="guayaba" data-aos="zoom-in" data-aos-delay="200">
+                <div class="producto-header">
+                    <span class="producto-badge">Guayaba</span>
+                    <img src="https://res.cloudinary.com/dmpduxm1i/image/upload/v1763785703/IMG_3747_xs4uui.jpg" alt="Fermix Sabor Guayaba - Botella 500ml" class="producto-imagen">
+                </div>
+                <div class="producto-body">
+                    <h3 class="producto-nombre">Fermix Guayaba</h3>
+                    <p class="producto-descripcion">Sabor tropical auténtico. Suave, refrescante y exótico con beneficios digestivos reales.</p>
+                    
+                    <div class="producto-badges">
+                        <span class="mini-badge">🦠 Probiótico</span>
+                        <span class="mini-badge">🥭 Sin Azúcar Añadida</span>
+                        <span class="mini-badge">⚡ Bajo en Calorías</span>
+                    </div>
+                    
+                    <div class="info-nutricional">
+                        <button class="info-toggle" onclick="toggleInfo(this)">
+                            Ver información nutricional <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="info-content">
+                            <ul>
+                                <li>📊 Calorías: 35 kcal por porción</li>
+                                <li>🍬 Azúcares: 6g</li>
+                                <li>🦠 Probióticos: 1x10⁹ UFC</li>
+                                <li>✅ Sin conservadores artificiales</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <p class="producto-precio">$60.00 MXN</p>
+                    
+                    <div class="cantidad-selector">
+                        <button class="cantidad-btn" onclick="cambiarCantidad(this, -1)">-</button>
+                        <input type="number" class="cantidad-input" value="1" min="1" readonly>
+                        <button class="cantidad-btn" onclick="cambiarCantidad(this, 1)">+</button>
+                    </div>
+                    
+                    <button class="btn-carrito" onclick="agregarAlCarrito('guayaba', 'Fermix Guayaba', 60, 'https://res.cloudinary.com/dmpduxm1i/image/upload/v1763785703/IMG_3747_xs4uui.jpg')">
+                        <i class="fas fa-shopping-cart"></i> Añadir al Carrito
+                    </button>
+                </div>
+            </div>
+            
+            <!-- PRODUCTO MANGO -->
+            <div class="producto-card" data-sabor="mango" data-aos="zoom-in" data-aos-delay="300">
+                <div class="producto-header">
+                    <span class="producto-badge">Mango</span>
+                    <img src="https://res.cloudinary.com/dmpduxm1i/image/upload/v1763785703/IMG_3749_kml1zs.jpg" alt="Fermix Sabor Mango - Botella 500ml" class="producto-imagen">
+                </div>
+                <div class="producto-body">
+                    <h3 class="producto-nombre">Fermix Mango</h3>
+                    <p class="producto-descripcion">Mango de Veracruz. Dulzura tropical con toque cítrico y el poder de los probióticos vivos.</p>
+                    
+                    <div class="producto-badges">
+                        <span class="mini-badge">🦠 Probiótico</span>
+                        <span class="mini-badge">🥭 Sin Azúcar Añadida</span>
+                        <span class="mini-badge">⚡ Bajo en Calorías</span>
+                    </div>
+                    
+                    <div class="info-nutricional">
+                        <button class="info-toggle" onclick="toggleInfo(this)">
+                            Ver información nutricional <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="info-content">
+                            <ul>
+                                <li>📊 Calorías: 35 kcal por porción</li>
+                                <li>🍬 Azúcares: 6g</li>
+                                <li>🦠 Probióticos: 1x10⁹ UFC</li>
+                                <li>✅ Sin conservadores artificiales</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <p class="producto-precio">$60.00 MXN</p>
+                    
+                    <div class="cantidad-selector">
+                        <button class="cantidad-btn" onclick="cambiarCantidad(this, -1)">-</button>
+                        <input type="number" class="cantidad-input" value="1" min="1" readonly>
+                        <button class="cantidad-btn" onclick="cambiarCantidad(this, 1)">+</button>
+                    </div>
+                    
+                    <button class="btn-carrito" onclick="agregarAlCarrito('mango', 'Fermix Mango', 60, 'https://res.cloudinary.com/dmpduxm1i/image/upload/v1763785703/IMG_3749_kml1zs.jpg')">
+                        <i class="fas fa-shopping-cart"></i> Añadir al Carrito
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ==================== SECCIÓN CIENCIA ==================== -->
+    <section class="ciencia" id="ciencia">
+        <h2 class="section-title" data-aos="fade-up">La Ciencia Detrás</h2>
+        
+        <div class="ciencia-container">
+            <div class="ciencia-imagen" data-aos="fade-right">
+                <img src="https://source.unsplash.com/800x600/?laboratory,microscope,science" alt="Investigación científica de probióticos">
+            </div>
+            
+            <div class="ciencia-texto" data-aos="fade-left">
+                <h3>El Probiótico que Sobrevive</h3>
+                <p>Saccharomyces boulardii es una levadura probiótica única con décadas de investigación científica. A diferencia de las bacterias probióticas comunes, S. boulardii resiste el ácido gástrico y la bilis, llegando viva a tu intestino para apoyar el equilibrio de tu microbiota.</p>
+                
+                <ul class="ciencia-lista">
+                    <li>Apoya la salud digestiva de forma natural</li>
+                    <li>Ayuda a mantener el equilibrio intestinal</li>
+                    <li>Resistente a condiciones ácidas del estómago</li>
+                    <li>Respaldado por estudios científicos internacionales</li>
+                </ul>
+            </div>
+        </div>
+        
+        <h3 class="section-title" style="margin-top: 3rem;" data-aos="fade-up">De la Fruta a la Botella: Nuestro Proceso</h3>
+        
+        <div class="proceso-grid">
+            <div class="proceso-paso" data-aos="flip-left" data-aos-delay="100">
+                <div class="proceso-icono">🍓</div>
+                <h4>Selección de Frutas</h4>
+                <p>Frutas locales de alta calidad, seleccionadas en el Bajío</p>
+            </div>
+            
+            <div class="proceso-paso" data-aos="flip-left" data-aos-delay="200">
+                <div class="proceso-icono">🧪</div>
+                <h4>Fermentación Controlada</h4>
+                <p>Inoculación con S. boulardii. Fermentación a temperatura controlada</p>
+            </div>
+            
+            <div class="proceso-paso" data-aos="flip-left" data-aos-delay="300">
+                <div class="proceso-icono">💧</div>
+                <h4>Carbonatación Natural</h4>
+                <p>Generación de ligera carbonatación natural durante la fermentación</p>
+            </div>
+            
+            <div class="proceso-paso" data-aos="flip-left" data-aos-delay="400">
+                <div class="proceso-icono">🍾</div>
+                <h4>Embotellado Higiénico</h4>
+                <p>Embotellado en frío para preservar probióticos vivos</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ==================== SECCIÓN MOMENTOS ==================== -->
+    <section class="momentos">
+        <h2 class="section-title" data-aos="fade-up">¿Cuándo tomar Fermix?</h2>
+        
+        <div class="momentos-grid">
+            <div class="momento-card" data-aos="zoom-in" data-aos-delay="100">
+                <div class="momento-icono"><i class="fas fa-utensils"></i></div>
+                <h4>Después de las Comidas</h4>
+                <p>Apoya tu digestión después de comer</p>
+            </div>
+            
+            <div class="momento-card" data-aos="zoom-in" data-aos-delay="200">
+                <div class="momento-icono"><i class="fas fa-running"></i></div>
+                <h4>Después del Ejercicio</h4>
+                <p>Refréscate y recupera con probióticos</p>
+            </div>
+            
+            <div class="momento-card" data-aos="zoom-in" data-aos-delay="300">
+                <div class="momento-icono"><i class="fas fa-users"></i></div>
+                <h4>En Reuniones Sociales</h4>
+                <p>Alternativa saludable a refrescos azucarados</p>
+            </div>
+            
+            <div class="momento-card" data-aos="zoom-in" data-aos-delay="400">
+                <div class="momento-icono"><i class="fas fa-calendar-check"></i></div>
+                <h4>Rutina de Cuidado Digestivo</h4>
+                <p>Parte de tu bienestar diario</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ==================== SECCIÓN TESTIMONIOS ==================== -->
+    <section class="testimonios">
+        <h2 class="section-title" data-aos="fade-up">Lo Que Dicen Nuestros Clientes</h2>
+        
+        <div class="testimonios-carrusel">
+            <div class="testimonio active">
+                <img src="https://source.unsplash.com/100x100/?woman,professional,portrait" alt="Dra. Claudia Muñoz" class="testimonio-foto">
+                <p class="testimonio-texto">"Recomiendo Fermix a mis pacientes con diabetes y problemas digestivos. Es refrescante, funcional y con base científica real. Mis pacientes aman el sabor Guayaba."</p>
+                <p class="testimonio-autor">Dra. Claudia Muñoz</p>
+                <p class="testimonio-cargo">Nutrióloga — Querétaro, Qro.</p>
+                <div class="testimonio-estrellas">⭐⭐⭐⭐⭐</div>
+            </div>
+            
+            <div class="testimonio">
+                <img src="https://source.unsplash.com/100x100/?man,young,fitness" alt="Carlos Hernández" class="testimonio-foto">
+                <p class="testimonio-texto">"Cambié parte de mi consumo de refrescos por Fermix y me siento más ligero. El sabor Mango es mi favorito después del gym."</p>
+                <p class="testimonio-autor">Carlos Hernández</p>
+                <p class="testimonio-cargo">28 años — Celaya, Gto.</p>
+                <div class="testimonio-estrellas">⭐⭐⭐⭐⭐</div>
+            </div>
+            
+            <div class="testimonio">
+                <img src="https://source.unsplash.com/100x100/?woman,healthy,smiling" alt="Ana López" class="testimonio-foto">
+                <p class="testimonio-texto">"Busco productos limpios y sostenibles para mi familia. Fermix cumple con todo: sabor, salud y transparencia. El de Fresa es un hit en casa."</p>
+                <p class="testimonio-autor">Ana López</p>
+                <p class="testimonio-cargo">Coach de Salud — León, Gto.</p>
+                <div class="testimonio-estrellas">⭐⭐⭐⭐⭐</div>
+            </div>
+        </div>
+        
+        <div class="carrusel-controles">
+            <button class="carrusel-btn" onclick="cambiarTestimonio(-1)">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <button class="carrusel-btn" onclick="cambiarTestimonio(1)">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+        
+        <div class="carrusel-indicadores">
+            <span class="indicador active" onclick="irATestimonio(0)"></span>
+            <span class="indicador" onclick="irATestimonio(1)"></span>
+            <span class="indicador" onclick="irATestimonio(2)"></span>
+        </div>
+    </section>
+    
+    <!-- ==================== SECCIÓN DÓNDE COMPRAR ==================== -->
+    <section class="donde-comprar" id="comprar">
+        <h2 class="section-title" data-aos="fade-up">Encuentra Fermix Cerca de Ti</h2>
+        
+        <div class="comprar-container">
+            <div class="mapa-container" data-aos="fade-right">
+                <!-- Aquí iría un iframe de Google Maps o imagen de mapa -->
+            </div>
+            
+            <div class="puntos-venta" data-aos="fade-left">
+                <h3>Puntos de Venta</h3>
+                
+                <div class="punto-item">
+                    <div class="punto-icono"><i class="fas fa-map-marker-alt"></i></div>
+                    <div class="punto-info">
+                        <h4>Tienda Naturista La Salud</h4>
+                        <p>Centro, Celaya</p>
+                    </div>
+                </div>
+                
+                <div class="punto-item">
+                    <div class="punto-icono"><i class="fas fa-map-marker-alt"></i></div>
+                    <div class="punto-info">
+                        <h4>Superama Plaza Mayor</h4>
+                        <p>Querétaro, Qro.</p>
+                    </div>
+                </div>
+                
+                <div class="punto-item">
+                    <div class="punto-icono"><i class="fas fa-map-marker-alt"></i></div>
+                    <div class="punto-info">
+                        <h4>Café Orgánico Verde</h4>
+                        <p>León, Gto.</p>
+                    </div>
+                </div>
+                
+                <div class="punto-item">
+                    <div class="punto-icono"><i class="fas fa-map-marker-alt"></i></div>
+                    <div class="punto-info">
+                        <h4>Gimnasio FitLife</h4>
+                        <p>Celaya, Gto.</p>
+                    </div>
+                </div>
+                
+                <div class="distribuidor-cta">
+                    <h4>¿Tienes una tienda?</h4>
+                    <p>Conviértete en distribuidor</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ==================== SECCIÓN NEWSLETTER ==================== -->
+    <section class="newsletter" id="contacto">
+        <h2 data-aos="fade-up">Únete a la Revolución Probiótica</h2>
+        <p data-aos="fade-up" data-aos-delay="100">Recibe noticias, promociones exclusivas y degustaciones de lanzamiento en Celaya y Bajío</p>
+        
+        <form class="newsletter-form" data-aos="fade-up" data-aos-delay="200" onsubmit="suscribirNewsletter(event)">
+            <input type="email" class="newsletter-input" placeholder="tu@email.com" required>
+            <button type="submit" class="newsletter-btn">Suscribirme</button>
+        </form>
+    </section>
+    
+    <!-- ==================== FOOTER ==================== -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-col">
+                <img src="https://res.cloudinary.com/dmpduxm1i/image/upload/v1763785704/5EE53797-1DCB-4FEB-BFF9-588EE55D4957_smxfgy.png" alt="Fermix Logo" style="max-width: 120px; margin-bottom: 1rem;">
+                <p>Bebida probiótica carbonatada con Saccharomyces boulardii. Salud digestiva y sabor auténtico desde Celaya, Guanajuato.</p>
+            </div>
+            
+            <div class="footer-col">
+                <h3>Enlaces Rápidos</h3>
+                <ul>
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#beneficios">Beneficios</a></li>
+                    <li><a href="#sabores">Sabores</a></li>
+                    <li><a href="#ciencia">Ciencia</a></li>
+                    <li><a href="#comprar">Comprar</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h3>Síguenos</h3>
+                <div class="social-icons">
+                    <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-facebook"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-tiktok"></i></a>
+                    <a href="#" class="social-icon"><i class="fab fa-whatsapp"></i></a>
+                </div>
+                <p style="margin-top: 1rem;">@fermix_mx</p>
+            </div>
+            
+            <div class="footer-col">
+                <h3>Contacto</h3>
+                <p><i class="fas fa-envelope"></i> contacto@fermix.mx</p>
+                <p><i class="fas fa-phone"></i> +52 461 123 4567</p>
+                <p><i class="fas fa-map-marker-alt"></i> Celaya, Guanajuato, México</p>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2025 Corporativo Trow S.A. de C.V. | Hecho con ❤️ en Celaya, Gto.</p>
+            <p>Este sitio es un proyecto académico de emprendimiento con base en investigación sobre Saccharomyces boulardii.</p>
+        </div>
+    </footer>
+    
+    <!-- ==================== MODAL BÚSQUEDA ==================== -->
+    <div class="search-modal" id="search-modal">
+        <div class="search-content">
+            <button class="search-close" onclick="cerrarBusqueda()">&times;</button>
+            
+            <div class="search-input-container">
+                <i class="fas fa-search"></i>
+                <input type="text" class="search-input" id="search-input" placeholder="Busca por sabor, beneficio o ingrediente..." oninput="buscar()">
+            </div>
+            
+            <div class="search-results" id="search-results">
+                <p class="search-message">Empieza a escribir para buscar...</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- ==================== OVERLAY CARRITO ==================== -->
+    <div class="cart-overlay" id="cart-overlay" onclick="cerrarCarrito()"></div>
+    
+    <!-- ==================== PANEL CARRITO ==================== -->
+    <div class="cart-panel" id="cart-panel">
+        <div class="cart-header">
+            <h2>Tu Carrito</h2>
+            <button class="cart-close" onclick="cerrarCarrito()">&times;</button>
+        </div>
+        
+        <div class="cart-items" id="cart-items">
+            <div class="cart-empty">
+                <i class="fas fa-shopping-cart"></i>
+                <p>Tu carrito está vacío</p>
+                <p>¡Agrega tus sabores favoritos!</p>
+            </div>
+        </div>
+        
+        <div class="cart-footer">
+            <div class="cart-subtotal">
+                <span>Subtotal:</span>
+                <span id="cart-subtotal">$0.00 MXN</span>
+            </div>
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cart-total">$0.00 MXN</span>
+            </div>
+            <button class="cart-checkout-btn" onclick="finalizarCompra()">
+                Finalizar Compra
+            </button>
+        </div>
+    </div>
+    
+    <!-- ==================== NOTIFICACIÓN TOAST ==================== -->
+    <div class="toast" id="toast">
+        <div class="toast-icon">
+            <i class="fas fa-check"></i>
+        </div>
+        <div class="toast-message" id="toast-message">
+            Producto añadido al carrito
+        </div>
+    </div>
+    
+    <!-- ==================== SCRIPTS ==================== -->
+    
+    <!-- AOS -->
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    
+    <script>
+        // ==================== INICIALIZACIÓN AOS ====================
+        AOS.init({
+            duration: 800,
+            offset: 100,
+            once: true
+        });
+        
+        // ==================== HEADER STICKY ====================
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+        
+        // ==================== SCROLL SUAVE ====================
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // ==================== CARRITO DE COMPRAS ====================
+        let carrito = JSON.parse(localStorage.getItem('fermixCarrito')) || [];
+        
+        function actualizarCarrito() {
+            const cartCount = document.getElementById('cart-count');
+            const cartItems = document.getElementById('cart-items');
+            const cartSubtotal = document.getElementById('cart-subtotal');
+            const cartTotal = document.getElementById('cart-total');
+            
+            // Actualizar contador
+            const totalItems = carrito.reduce((sum, item) => sum + item.cantidad, 0);
+            cartCount.textContent = totalItems;
+            
+            // Actualizar contenido del carrito
+            if (carrito.length === 0) {
+                cartItems.innerHTML = `
+                    <div class="cart-empty">
+                        <i class="fas fa-shopping-cart"></i>
+                        <p>Tu carrito está vacío</p>
+                        <p>¡Agrega tus sabores favoritos!</p>
+                    </div>
+                `;
+            } else {
+                let html = '';
+                let subtotal = 0;
+                
+                carrito.forEach((item, index) => {
+                    const itemTotal = item.precio * item.cantidad;
+                    subtotal += itemTotal;
+                    
+                    html += `
+                        <div class="cart-item">
+                            <img src="${item.imagen}" alt="${item.nombre}" class="cart-item-img">
+                            <div class="cart-item-info">
+                                <div class="cart-item-nombre">${item.nombre}</div>
+                                <div class="cart-item-precio">$${item.precio.toFixed(2)} MXN</div>
+                                <div class="cart-item-cantidad">
+                                    <button onclick="cambiarCantidadCarrito(${index}, -1)">-</button>
+                                    <span>${item.cantidad}</span>
+                                    <button onclick="cambiarCantidadCarrito(${index}, 1)">+</button>
+                                </div>
+                            </div>
+                            <button class="cart-item-eliminar" onclick="eliminarDelCarrito(${index})">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    `;
+                });
+                
+                cartItems.innerHTML = html;
+                cartSubtotal.textContent = `$${subtotal.toFixed(2)} MXN`;
+                cartTotal.textContent = `$${subtotal.toFixed(2)} MXN`;
+            }
+            
+            // Guardar en localStorage
+            localStorage.setItem('fermixCarrito', JSON.stringify(carrito));
+        }
+        
+        function agregarAlCarrito(id, nombre, precio, imagen) {
+            const card = event.target.closest('.producto-card');
+            const cantidadInput = card.querySelector('.cantidad-input');
+            const cantidad = parseInt(cantidadInput.value);
+            
+            const itemExistente = carrito.find(item => item.id === id);
+            
+            if (itemExistente) {
+                itemExistente.cantidad += cantidad;
+            } else {
+                carrito.push({
+                    id: id,
+                    nombre: nombre,
+                    precio: precio,
+                    imagen: imagen,
+                    cantidad: cantidad
+                });
+            }
+            
+            actualizarCarrito();
+            mostrarToast(`✓ ${nombre} añadido al carrito`);
+            cantidadInput.value = 1;
+            
+            // Efecto ripple
+            crearRipple(event);
+        }
+        
+        function cambiarCantidadCarrito(index, cambio) {
+            carrito[index].cantidad += cambio;
+            
+            if (carrito[index].cantidad <= 0) {
+                carrito.splice(index, 1);
+            }
+            
+            actualizarCarrito();
+        }
+        
+        function eliminarDelCarrito(index) {
+            carrito.splice(index, 1);
+            actualizarCarrito();
+            mostrarToast('Producto eliminado del carrito');
+        }
+        
+        function abrirCarrito() {
+            document.getElementById('cart-panel').classList.add('active');
+            document.getElementById('cart-overlay').classList.add('active');
+        }
+        
+        function cerrarCarrito() {
+            document.getElementById('cart-panel').classList.remove('active');
+            document.getElementById('cart-overlay').classList.remove('active');
+        }
+        
+        document.getElementById('cart-btn').addEventListener('click', abrirCarrito);
+        
+        function finalizarCompra() {
+            if (carrito.length === 0) {
+                mostrarToast('⚠️ Agrega productos al carrito primero');
+                return;
+            }
+            
+            mostrarToast('¡Gracias por tu compra! Te contactaremos pronto. 🎉');
+            setTimeout(() => {
+                carrito = [];
+                actualizarCarrito();
+                cerrarCarrito();
+            }, 2000);
+        }
+        
+        // ==================== SELECTOR DE CANTIDAD ====================
+        function cambiarCantidad(btn, cambio) {
+            const input = btn.parentElement.querySelector('.cantidad-input');
+            let valor = parseInt(input.value);
+            valor += cambio;
+            if (valor < 1) valor = 1;
+            input.value = valor;
+        }
+        
+        // ==================== INFORMACIÓN NUTRICIONAL ====================
+        function toggleInfo(btn) {
+            const content = btn.nextElementSibling;
+            const icon = btn.querySelector('i');
+            
+            content.classList.toggle('active');
+            
+            if (content.classList.contains('active')) {
+                icon.style.transform = 'rotate(180deg)';
+            } else {
+                icon.style.transform = 'rotate(0deg)';
+            }
+        }
+        
+        // ==================== BUSCADOR ====================
+        function abrirBusqueda() {
+            document.getElementById('search-modal').classList.add('active');
+            document.getElementById('search-input').focus();
+        }
+        
+        function cerrarBusqueda() {
+            document.getElementById('search-modal').classList.remove('active');
+            document.getElementById('search-input').value = '';
+            document.getElementById('search-results').innerHTML = '<p class="search-message">Empieza a escribir para buscar...</p>';
+        }
+        
+        document.getElementById('search-btn').addEventListener('click', abrirBusqueda);
+        
+        document.getElementById('search-modal').addEventListener('click', function(e) {
+            if (e.target === this) cerrarBusqueda();
+        });
+        
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                cerrarBusqueda();
+                cerrarCarrito();
+            }
+        });
+        
+        const productos = [
+            {
+                id: 'fresa',
+                nombre: 'Fermix Fresa',
+                imagen: 'https://res.cloudinary.com/dmpduxm1i/image/upload/v1763785703/IMG_3754_hyryxb.png',
+                keywords: ['fresa', 'rojo', 'dulce', 'fruta roja']
+            },
+            {
+                id: 'guayaba',
+                nombre: 'Fermix Guayaba',
+                imagen: 'https://res.cloudinary.com/dmpduxm1i/image/upload/v1763785703/IMG_3747_xs4uui.jpg',
+                keywords: ['guayaba', 'tropical', 'exótico', 'amarillo']
+            },
+            {
+                id: 'mango',
+                nombre: 'Fermix Mango',
+                imagen: 'https://res.cloudinary.com/dmpduxm1i/image/upload/v1763785703/IMG_3749_kml1zs.jpg',
+                keywords: ['mango', 'naranja', 'tropical', 'veracruz']
+            }
+        ];
+        
+        function buscar() {
+            const query = document.getElementById('search-input').value.toLowerCase();
+            const resultsContainer = document.getElementById('search-results');
+            
+            if (query.length === 0) {
+                resultsContainer.innerHTML = '<p class="search-message">Empieza a escribir para buscar...</p>';
+                return;
+            }
+            
+            // Buscar beneficios
+            if (query.includes('digestión') || query.includes('probiótico') || query.includes('intestino') || query.includes('salud')) {
+                let html = '<p class="search-message">Todos nuestros sabores apoyan tu salud digestiva</p>';
+                productos.forEach(producto => {
+                    html += `
+                        <div class="search-result-card" onclick="irAProducto('${producto.id}')">
+                            <img src="${producto.imagen}" alt="${producto.nombre}" class="search-result-img">
+                            <p>${producto.nombre}</p>
+                        </div>
+                    `;
+                });
+                resultsContainer.innerHTML = html;
+                return;
+            }
+            
+            if (query.includes('diabetes') || query.includes('azúcar') || query.includes('glucémico')) {
+                let html = '<p class="search-message">Todos nuestros sabores son aptos para personas con restricción de azúcar</p>';
+                productos.forEach(producto => {
+                    html += `
+                        <div class="search-result-card" onclick="irAProducto('${producto.id}')">
+                            <img src="${producto.imagen}" alt="${producto.nombre}" class="search-result-img">
+                            <p>${producto.nombre}</p>
+                        </div>
+                    `;
+                });
+                resultsContainer.innerHTML = html;
+                return;
+            }
+            
+            // Buscar por sabor específico
+            const resultados = productos.filter(producto => 
+                producto.keywords.some(keyword => keyword.includes(query)) ||
+                producto.nombre.toLowerCase().includes(query)
+            );
+            
+            if (resultados.length > 0) {
+                let html = '';
+                resultados.forEach(producto => {
+                    html += `
+                        <div class="search-result-card" onclick="irAProducto('${producto.id}')">
+                            <img src="${producto.imagen}" alt="${producto.nombre}" class="search-result-img">
+                            <p>${producto.nombre}</p>
+                        </div>
+                    `;
+                });
+                resultsContainer.innerHTML = html;
+            } else {
+                resultsContainer.innerHTML = '<p class="search-message">No encontramos resultados. Explora nuestros 3 deliciosos sabores.</p>';
+            }
+        }
+        
+        function irAProducto(id) {
+            cerrarBusqueda();
+            const productoCard = document.querySelector(`[data-sabor="${id}"]`);
+            if (productoCard) {
+                productoCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                productoCard.style.animation = 'pulse 1s';
+                setTimeout(() => {
+                    productoCard.style.animation = '';
+                }, 1000);
+            }
+        }
+        
+        // ==================== CARRUSEL TESTIMONIOS ====================
+        let testimonioActual = 0;
+        const testimonios = document.querySelectorAll('.testimonio');
+        const indicadores = document.querySelectorAll('.indicador');
+        
+        function mostrarTestimonio(index) {
+            testimonios.forEach(t => t.classList.remove('active'));
+            indicadores.forEach(i => i.classList.remove('active'));
+            
+            testimonios[index].classList.add('active');
+            indicadores[index].classList.add('active');
+        }
+        
+        function cambiarTestimonio(direccion) {
+            testimonioActual += direccion;
+            
+            if (testimonioActual >= testimonios.length) {
+                testimonioActual = 0;
+            } else if (testimonioActual < 0) {
+                testimonioActual = testimonios.length - 1;
+            }
+            
+            mostrarTestimonio(testimonioActual);
+        }
+        
+        function irATestimonio(index) {
+            testimonioActual = index;
+            mostrarTestimonio(testimonioActual);
+        }
+        
+        // Auto-play carrusel
+        setInterval(() => {
+            cambiarTestimonio(1);
+        }, 5000);
+        
+        // ==================== NOTIFICACIÓN TOAST ====================
+        function mostrarToast(mensaje) {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toast-message');
+            
+            toastMessage.textContent = mensaje;
+            toast.classList.add('active');
+            
+            setTimeout(() => {
+                toast.classList.remove('active');
+            }, 3000);
+        }
+        
+        // ==================== EFECTO RIPPLE ====================
+        function crearRipple(e) {
+            const button = e.currentTarget;
+            const rect = button.getBoundingClientRect();
+            const ripple = document.createElement('span');
+            
+            const size = Math.max(rect.width, rect.height);
+            const x = e.clientX - rect.left - size / 2;
+            const y = e.clientY - rect.top - size / 2;
+            
+            ripple.style.width = ripple.style.height = size + 'px';
+            ripple.style.left = x + 'px';
+            ripple.style.top = y + 'px';
+            ripple.classList.add('ripple');
+            
+            button.appendChild(ripple);
+            
+            setTimeout(() => {
+                ripple.remove();
+            }, 600);
+        }
+        
+        // ==================== NEWSLETTER ====================
+        function suscribirNewsletter(e) {
+            e.preventDefault();
+            const email = e.target.querySelector('input').value;
+            mostrarToast('¡Gracias por suscribirte! Te enviaremos novedades pronto. 📧');
+            e.target.reset();
+        }
+        
+        // ==================== INICIALIZACIÓN ====================
+        document.addEventListener('DOMContentLoaded', function() {
+            actualizarCarrito();
+        });
+    </script>
+    
+</body>
+</html>
